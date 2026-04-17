@@ -10,9 +10,8 @@ def add_to_basket(item: dict) -> list:
     """
     A function that adds items to a basket.
     """
-    print(item)
     basket.append(item)
-    print(basket)
+    return basket
 
 
 def generate_receipt(basket: list) -> str:
@@ -23,7 +22,7 @@ def generate_receipt(basket: list) -> str:
         return "Basket is empty"
     receipt = ""
     total = 0
-    lines_of_receipt = []
+    basket = checking_counts(basket)
     for item in basket:
         item_name = item["name"]
         item_price = item["price"]
@@ -31,13 +30,26 @@ def generate_receipt(basket: list) -> str:
             item_price = "Free"
         else:
             total += item_price
-            item_price = f"{item_price:.2f}"
-            item_price = "£" + str(item_price)
-        lines_of_receipt.append(" - ".join([item_name, item_price]))
-    for line in lines_of_receipt:
-        receipt += line + "\n"
+            item_price = "£" + str(f"{item_price:.2f}")
+        receipt += item_name + " - " + item_price + "\n"
     receipt += "Total: £" + str(f"{total:.2f}")
-    return receipt  # return the receipt string
+    return receipt
+
+
+def checking_counts(basket: list) -> list:
+    new_basket = []
+    while basket != []:
+        item = basket.pop(0)
+        count = 1
+        for product in basket:
+            if product == item:
+                count += 1
+                basket.remove(product)
+
+        item["name"] += f" x {count}"
+        item["price"] *= count
+        new_basket.append(item)
+    return new_basket
 
 
 if __name__ == "__main__":
