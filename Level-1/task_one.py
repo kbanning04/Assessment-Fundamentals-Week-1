@@ -11,9 +11,8 @@ def add_to_basket(item: dict) -> list:
     """
     A function that adds items to a basket.
     """
-    print(item)
     basket.append(item)
-    print(basket)
+    return basket
 
 
 def generate_receipt(basket: list) -> str:
