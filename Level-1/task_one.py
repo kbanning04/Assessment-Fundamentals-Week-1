@@ -17,12 +17,21 @@ def generate_receipt(basket: list) -> str:
     if basket == []:
         return "Basket is empty"
     receipt = ""
+    total = 0
+    lines_of_receipt = []
     for item in basket:
         item_name = item["name"]
         item_price = item["price"]
         if item_price == 0:
             item_price = "Free"
-        # receipt += item_name + " - " + item_price
+        else:
+            total += item_price
+            item_price = f"{item_price:.2f}"
+            item_price = "£" + str(item_price)
+        lines_of_receipt.append(" - ".join([item_name, item_price]))
+    for line in lines_of_receipt:
+        receipt += line + "\n"
+    receipt += "Total: £" + str(f"{total:.2f}")
     return receipt  # return the receipt string
 
 
