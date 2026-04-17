@@ -4,8 +4,11 @@ Note: Do not add ANY variables to the global scope. This WILL break the tests.
 
 
 def generate_invoice(receipt_string: str) -> str:
+    """
+    Generates a VAT invoice from a receipt.
+    """
     if receipt_string == "Total: £0.00":
-        zero_receipt = empty_receipt
+        zero_receipt = empty_receipt()
         return zero_receipt
     receipt_lines = receipt_string.split("\n")
     invoice = 'VAT RECEIPT\n'
@@ -35,6 +38,9 @@ def generate_invoice(receipt_string: str) -> str:
 
 
 def empty_receipt() -> str:
+    """
+    Generates an invoice for a receipt where nothing was bought.
+    """
     invoice = "VAT RECEIPT\n\n"
     invoice += "Total: £0.00\n"
     invoice += "VAT: £0.00\n"
