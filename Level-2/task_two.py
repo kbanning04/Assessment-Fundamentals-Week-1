@@ -37,6 +37,9 @@ def generate_receipt(basket: list) -> str:
 
 
 def checking_counts(basket: list) -> list:
+    """
+    Checks how many of each product there is in the basket.
+    """
     new_basket = []
     while basket != []:
         item = basket.pop(0)
