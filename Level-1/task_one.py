@@ -8,12 +8,18 @@ basket = []
 
 
 def add_to_basket(item: dict) -> list:
+    """
+    A function that adds items to a basket.
+    """
     print(item)
     basket.append(item)
     print(basket)
 
 
 def generate_receipt(basket: list) -> str:
+    """
+    A function that prints a receipt and the total of the basket.
+    """
     if basket == []:
         return "Basket is empty"
     receipt = ""
